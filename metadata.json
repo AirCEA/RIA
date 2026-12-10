@@ -1,0 +1,6 @@
+{
+  "name": "CEA-EPL-RIA — Central Environmental Authority RIA Portal",
+  "description": "Regulatory Impact Assessment Questionnaire portal for the Central Environmental Authority of Sri Lanka across Public, Industry, and Stakeholder sectors in Sinhala, Tamil, and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
