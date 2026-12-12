@@ -1,24 +1,62 @@
 import {useState} from 'react';
-import {Moon, ShieldCheck, Sun} from 'lucide-react';
+import {Clock3, Monitor, Moon, ShieldCheck, Sun} from 'lucide-react';
+
+export type ThemeMode = 'auto' | 'system' | 'dark' | 'light';
 
 interface HeroBannerProps {
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  themeMode: ThemeMode;
+  onChangeThemeMode: (mode: ThemeMode) => void;
 }
 
-export function HeroBanner({theme, onToggleTheme}: HeroBannerProps) {
+const THEME_BUTTONS: Array<{
+  mode: ThemeMode;
+  label: string;
+  tooltip: string;
+  alignClass: string;
+  Icon: typeof Clock3;
+}> = [
+  {
+    mode: 'auto',
+    label: 'Auto',
+    tooltip: 'Auto (6 AM–6 PM Light, 6 PM–6 AM Dark)',
+    alignClass: 'left-1/2 -translate-x-1/2',
+    Icon: Clock3,
+  },
+  {
+    mode: 'system',
+    label: 'System',
+    tooltip: 'System (Follow OS / Browser)',
+    alignClass: 'left-1/2 -translate-x-1/2',
+    Icon: Monitor,
+  },
+  {
+    mode: 'dark',
+    label: 'Dark',
+    tooltip: 'Dark Mode',
+    alignClass: 'right-0',
+    Icon: Moon,
+  },
+  {
+    mode: 'light',
+    label: 'Light',
+    tooltip: 'Light Mode',
+    alignClass: 'right-0',
+    Icon: Sun,
+  },
+];
+
+export function HeroBanner({themeMode, onChangeThemeMode}: HeroBannerProps) {
   const [logoError, setLogoError] = useState(false);
-  const isDark = theme === 'dark';
 
   return (
     <section
       id="top"
       aria-labelledby="portal-heading"
-      className="relative overflow-hidden border-b border-emerald-950/15 bg-[#065f46] text-white dark:border-emerald-200/10 dark:bg-[#053e2f]"
+      className="relative border-b border-emerald-950/15 bg-[#065f46] text-white dark:border-emerald-200/10 dark:bg-[#053e2f]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(52,211,153,0.16),_transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.14),_transparent_68%)]"
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(52,211,153,0.16),_transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.14),_transparent_68%)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
@@ -30,36 +68,51 @@ export function HeroBanner({theme, onToggleTheme}: HeroBannerProps) {
             CEA-RIA
           </a>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-pressed={isDark}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 justify-self-end whitespace-nowrap rounded-lg border border-white/25 bg-white/12 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-xs transition-all duration-150 hover:border-white/45 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#065f46] md:col-start-3 md:row-start-1"
+          <div
+            role="group"
+            aria-label="Theme mode"
+            className="inline-flex items-center gap-1 justify-self-end rounded-lg border border-white/25 bg-white/10 p-1 backdrop-blur-xs md:col-start-3 md:row-start-1"
           >
-            {isDark ? (
-              <>
-                <Sun className="h-4 w-4 text-emerald-200" aria-hidden="true" />
-                <span>Light Mode</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-4 w-4 text-emerald-100" aria-hidden="true" />
-                <span>Dark Mode</span>
-              </>
-            )}
-          </button>
+            {THEME_BUTTONS.map(({mode, label, tooltip, alignClass, Icon}) => {
+              const active = themeMode === mode;
+              return (
+                <div key={mode} className="group/tip relative">
+                  <button
+                    type="button"
+                    onClick={() => onChangeThemeMode(mode)}
+                    aria-pressed={active}
+                    aria-label={tooltip}
+                    title={tooltip}
+                    className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:h-9 sm:w-9 ${
+                      active
+                        ? 'bg-[#f5fbf7] text-[#065f46] shadow-xs dark:bg-emerald-400 dark:text-[#052e22]'
+                        : 'text-emerald-100 hover:bg-white/15 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <span className="sr-only">{label}</span>
+                  </button>
+                  <span
+                    role="tooltip"
+                    className={`pointer-events-none absolute top-full z-40 mt-2 whitespace-nowrap rounded-md border border-emerald-200/25 bg-[#04281e] px-2.5 py-1 text-[11px] font-medium text-emerald-50 opacity-0 shadow-lg transition-opacity duration-150 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100 ${alignClass}`}
+                  >
+                    {tooltip}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
 
           <a
             href="https://www.cea.lk"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit Central Environmental Authority Sri Lanka official website (www.cea.lk)"
-            className="col-span-2 inline-flex max-w-full items-center justify-center justify-self-center rounded-xl border border-white/65 bg-[#f5fbf7]/90 px-3.5 py-2 shadow-[0_10px_26px_-8px_rgba(3,35,25,0.36)] backdrop-blur-md transition-all duration-150 hover:scale-[1.01] hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#065f46] sm:px-4 sm:py-2.5 md:col-span-1 md:col-start-2 md:row-start-1 dark:border-emerald-200/50 dark:bg-[#daf2e3]/82 dark:shadow-[0_10px_26px_-8px_rgba(0,0,0,0.45),0_0_20px_-8px_rgba(52,211,153,0.28)] dark:hover:border-emerald-100"
+            className="col-span-2 inline-flex max-w-full items-center justify-center justify-self-center rounded-xl border border-emerald-300/25 bg-[#044835]/90 px-3.5 py-2 shadow-[0_10px_26px_-8px_rgba(2,28,20,0.52)] backdrop-blur-md transition-all duration-150 hover:scale-[1.01] hover:border-emerald-200/45 hover:bg-[#05543e]/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#065f46] sm:px-4 sm:py-2.5 md:col-span-1 md:col-start-2 md:row-start-1 dark:border-emerald-400/20 dark:bg-[#032a20]/90 dark:shadow-[0_10px_26px_-8px_rgba(0,0,0,0.7),0_0_20px_-8px_rgba(16,185,129,0.16)] dark:hover:border-emerald-300/40 dark:hover:bg-[#043327]/95"
           >
             {!logoError ? (
               <img
-                src="./assets/aistudio/CEA_Logo_w_Text_cde34f14.png"
+                src="./assets/aistudio/CEA_Logo_w_Text_Light-Dark_Mode_9f8919e2.png"
                 alt="Central Environmental Authority official trilingual logo in Sinhala, Tamil, and English"
                 referrerPolicy="no-referrer"
                 onError={() => setLogoError(true)}
@@ -83,12 +136,20 @@ export function HeroBanner({theme, onToggleTheme}: HeroBannerProps) {
 
           <h1
             id="portal-heading"
-            className="font-display mt-1.5 w-full text-balance text-xl font-bold tracking-tight text-white sm:text-2xl lg:text-[1.85rem] lg:leading-snug"
+            className="font-display mt-2 flex w-full flex-col items-center gap-1 text-balance font-bold tracking-tight text-white"
           >
-            Regulatory Impact Assessment Questionnaire
+            <span lang="si" className="text-base leading-snug text-emerald-50 sm:text-lg lg:text-xl">
+              නියාමන බලපෑම් ඇගයීම් ප්‍රශ්නාවලිය
+            </span>
+            <span lang="ta" className="text-base leading-snug text-emerald-100/95 sm:text-lg lg:text-xl">
+              ஒழுங்குமுறை தாக்க மதிப்பீட்டு கேள்வித்தாள்
+            </span>
+            <span lang="en" className="text-xl leading-snug sm:text-2xl lg:text-[1.75rem]">
+              Regulatory Impact Assessment Questionnaire
+            </span>
           </h1>
 
-          <p className="mt-1 text-sm leading-relaxed text-emerald-50/90 sm:text-base">
+          <p className="mt-1.5 text-sm leading-relaxed text-emerald-50/90 sm:text-base">
             Select the relevant sector and language to continue
           </p>
         </div>

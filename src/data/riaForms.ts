@@ -21,12 +21,22 @@ export interface SectorGroup {
   forms: FormEntry[];
 }
 
+export const LANGUAGE_PICKER_TITLE =
+  'මුලින්ම ඔබගේ භාෂාව තෝරන්න · முதலில் உங்கள் மொழியைத் தேர்ந்தெடுக்கவும் · Select Your Language';
+
+export const LANGUAGE_HINTS: Record<'all' | LanguageCode, string> = {
+  all: 'භාෂා තුනටම අදාළ ප්‍රශ්නාවලි සියල්ල පහතින් පෙන්වා ඇත. අවශ්‍ය නම් භාෂාවක් තෝරා හඳුනාගන්න. · Showing all 9 questionnaires across 3 languages.',
+  si: 'ඔබ තෝරාගත් සිංහල භාෂාවට අදාළ ප්‍රශ්නාවලි පහතින් ඉස්මතු කර පෙන්වා ඇත.',
+  ta: 'நீங்கள் தேர்ந்தெடுத்த தமிழ் மொழிக்கான கேள்வித்தாள்கள் கீழே முன்னிலைப்படுத்தப்பட்டுள்ளன.',
+  en: 'Forms for your selected English language are highlighted below.',
+};
+
 export const LANGUAGE_OPTIONS: Array<{
   code: 'all' | LanguageCode;
   label: string;
   nativeLabel: string;
 }> = [
-  {code: 'all', label: 'All Languages', nativeLabel: '9 Forms'},
+  {code: 'all', label: 'All Languages', nativeLabel: 'All Languages'},
   {code: 'si', label: 'Sinhala', nativeLabel: 'සිංහල'},
   {code: 'ta', label: 'Tamil', nativeLabel: 'தமிழ்'},
   {code: 'en', label: 'English', nativeLabel: 'English'},

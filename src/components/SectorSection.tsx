@@ -30,15 +30,44 @@ export function SectorSection({
               id={`${sector.id}-heading`}
               className="font-display flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-xl font-bold tracking-tight text-[#0f241d] sm:text-2xl dark:text-emerald-50"
             >
-              <span lang="si">{sector.titles.si}</span>
+              <span
+                lang="si"
+                className={`transition-opacity duration-150 ${
+                  highlightedLang === 'all' || highlightedLang === 'si'
+                    ? highlightedLang === 'si'
+                      ? 'text-[#065f46] opacity-100 dark:text-emerald-300'
+                      : 'opacity-100'
+                    : 'opacity-45'
+                }`}
+              >
+                {sector.titles.si}
+              </span>
               <span aria-hidden="true" className="text-emerald-900/30 dark:text-emerald-200/30">
                 ·
               </span>
-              <span lang="ta">{sector.titles.ta}</span>
+              <span
+                lang="ta"
+                className={`transition-opacity duration-150 ${
+                  highlightedLang === 'all' || highlightedLang === 'ta'
+                    ? highlightedLang === 'ta'
+                      ? 'text-[#065f46] opacity-100 dark:text-emerald-300'
+                      : 'opacity-100'
+                    : 'opacity-45'
+                }`}
+              >
+                {sector.titles.ta}
+              </span>
               <span aria-hidden="true" className="text-emerald-900/30 dark:text-emerald-200/30">
                 ·
               </span>
-              <span lang="en" className="text-[#065f46] dark:text-emerald-300">
+              <span
+                lang="en"
+                className={`transition-opacity duration-150 ${
+                  highlightedLang === 'all' || highlightedLang === 'en'
+                    ? 'text-[#065f46] opacity-100 dark:text-emerald-300'
+                    : 'opacity-45'
+                }`}
+              >
                 {sector.titles.en}
               </span>
             </h2>

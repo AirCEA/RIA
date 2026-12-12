@@ -28,9 +28,19 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('cea-epl-ria-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          var mode = localStorage.getItem('cea-ria-theme-mode') || 'auto';
+          var isDark = false;
+          if (mode === 'dark') {
+            isDark = true;
+          } else if (mode === 'light') {
+            isDark = false;
+          } else if (mode === 'system') {
+            isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          } else {
+            var hour = new Date().getHours();
+            isDark = hour < 6 || hour >= 18;
+          }
+          if (isDark) {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
