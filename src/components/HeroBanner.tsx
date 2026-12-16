@@ -112,14 +112,14 @@ export function HeroBanner({themeMode, onChangeThemeMode}: HeroBannerProps) {
           >
             {!logoError ? (
               <img
-                src="./assets/aistudio/CEA_Logo_w_Text_Light-Dark_Mode_9f8919e2.png"
+                src="./assets/aistudio/CEA_Logo_w_Text_Light-Dark_Mode_CD_v3_7c8c0e15.png"
                 alt="Central Environmental Authority official trilingual logo in Sinhala, Tamil, and English"
                 referrerPolicy="no-referrer"
                 onError={() => setLogoError(true)}
                 className="block h-12 w-auto max-w-full object-contain sm:h-14 md:h-16"
               />
             ) : (
-              <div className="flex flex-col items-center justify-center gap-1.5 px-2 py-1 text-[#065f46] dark:text-emerald-100">
+              <div className="flex flex-col items-center justify-center gap-1.5 px-2 py-1 text-emerald-50">
                 <ShieldCheck className="h-7 w-7" aria-hidden="true" />
                 <div className="font-display text-xs font-bold sm:text-sm">
                   මධ්‍යම පරිසර අධිකාරිය · மத்திய சுற்றாடல் அதிகாரசபை · Central Environmental Authority
@@ -138,13 +138,13 @@ export function HeroBanner({themeMode, onChangeThemeMode}: HeroBannerProps) {
             id="portal-heading"
             className="font-display mt-2 flex w-full flex-col items-center gap-1 text-balance font-bold tracking-tight text-white"
           >
-            <span lang="si" className="text-base leading-snug text-emerald-50 sm:text-lg lg:text-xl">
+            <span lang="si" className="text-base leading-snug text-white sm:text-lg lg:text-xl">
               නියාමන බලපෑම් ඇගයීම් ප්‍රශ්නාවලිය
             </span>
-            <span lang="ta" className="text-base leading-snug text-emerald-100/95 sm:text-lg lg:text-xl">
+            <span lang="ta" className="text-[0.84rem] leading-snug text-white sm:text-[0.945rem] lg:text-[1.05rem]">
               ஒழுங்குமுறை தாக்க மதிப்பீட்டு கேள்வித்தாள்
             </span>
-            <span lang="en" className="text-xl leading-snug sm:text-2xl lg:text-[1.75rem]">
+            <span lang="en" className="text-[0.95rem] leading-snug text-white sm:text-[1.08rem] lg:text-[1.24rem]">
               Regulatory Impact Assessment Questionnaire
             </span>
           </h1>
